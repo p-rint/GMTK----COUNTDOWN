@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhafaj08h5dtd"]
+
+[ext_resource type="Script" uid="uid://c2su8ox75pgbs" path="res://circle_test v2.gd" id="1_ty0bc"]
+
+[node name="Circle test" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ty0bc")
+
+[node name="Mid" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 554.0
+offset_top = 302.0
+offset_right = -554.0
+offset_bottom = -302.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Direction" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 750.0
+offset_top = 180.0
+offset_right = -358.0
+offset_bottom = -424.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.53900033, 0.53900033, 0.53900033, 1)
