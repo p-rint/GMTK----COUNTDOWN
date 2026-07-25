@@ -55,6 +55,9 @@ func _physics_process(delta: float) -> void:
 	
 	if turningEnemy:
 		turnEnemyClock()
+	
+	if turningClock:
+		turnClock()
 	#print(cam.unproject_position($"../Enemy".position))
 	
 	
@@ -85,7 +88,7 @@ func runInputs() -> void:
 			selectClock()
 	if Input.is_action_just_released("SelectClock"):
 		if turningClock:
-			pass
+			stopTurningClock()
 	
 
 var turnAmount = 0.0
@@ -93,6 +96,8 @@ var lastTangent := 0.0
 
 var cam_DefaultPos = Vector3(0, 2, 5)
 var cam_EnemyTurningPos = Vector3(1, 1.5, 4)
+
+var targetClock : MeshInstance3D
 
 func startTurningEnemyClock():
 	print("start")
@@ -111,6 +116,7 @@ func stopTurningEnemyClock():
 
 
 func turnEnemyClock():
+	
 	if targetEnemy:
 		var center = cam.unproject_position(targetEnemy.position)
 		var pos = get_viewport().get_mouse_position() - center
@@ -131,11 +137,54 @@ func turnEnemyClock():
 		lastTangent = tangent
 	else:
 		stopTurningEnemyClock()
-		
+
+
+
+
+func startTurningClock():
+	print("start")
+	#camPiv.startPos = cam_EnemyTurningPos
+	
+	turnAmount = 0.0
+	lastTangent = 0.0
+	turningClock = true
+	$"../Mid".visible = true
+
+
+func stopTurningClock():
+	#camPiv.startPos = cam_DefaultPos
+	turningClock = false
+	$"../Mid".visible = false
+
 func turnClock():
-	var center = get_viewport().get_visible_rect().size/2.0
-	var pos = get_viewport().get_mouse_position() - center
+	#var center = get_viewport().get_visible_rect().size/2.0
+	#var pos = get_viewport().get_mouse_position() - center
 	#var mouseDist = pos.distance_to(Vector2.ZERO)
+	
+	if targetClock == null:#Make sure no error
+		stopTurningClock()
+		return 
+		
+	if targetClock.active: #If it's still active
+		var center = cam.unproject_position(targetClock.position)
+		var pos = get_viewport().get_mouse_position() - center
+		var mouseDist = pos.distance_to(Vector2.ZERO)
+		
+		var tangent = atan2(pos.y,pos.x)
+		var delta = wrapf(tangent - lastTangent, -PI, PI)
+		turnAmount += delta
+		
+		if delta != 0:
+			print()
+			print(delta)
+			targetClock.addPercent(delta)
+			
+			print(targetClock.percent)
+		#midRect.position = center ##YOU CAN PUT A GUI THAT HIGHLIGHTS ENEMY
+		
+		lastTangent = tangent
+	else:
+		stopTurningClock()
 
 
 func selectClock() -> MeshInstance3D:
@@ -151,8 +200,10 @@ func selectClock() -> MeshInstance3D:
 				print(dot)
 				if dot > choiceDot:
 					choice = clock
-					choiceDot = dot 
+					choiceDot = dot
 	if clocks.get_children().size() > 0:
+		targetClock = choice
+		startTurningClock()
 		return choice
 	else:
 		return null

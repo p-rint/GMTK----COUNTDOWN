@@ -16,7 +16,7 @@ var toPlr : Vector3
 @onready var main: Node3D = $".."
 @onready var animPlr: AnimationPlayer = $AnimationPlayer
 
-@onready var timer: ColorRect = $Timer/SubViewport/Timer/Timer
+@onready var timer: ColorRect = $TimerSprite.timer
 
 
 func flatten(vector: Vector3) -> Vector3:

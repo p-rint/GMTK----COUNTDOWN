@@ -1,9 +1,10 @@
-[gd_scene load_steps=16 format=3 uid="uid://bhyqk5mftlfe4"]
+[gd_scene load_steps=17 format=3 uid="uid://bhyqk5mftlfe4"]
 
 [ext_resource type="Script" uid="uid://c7pmog8bjv0jp" path="res://player.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cjebbob607p20" path="res://cam_pivot.gd" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://cfkunp3re6py2" path="res://enemy.gd" id="3_1bvp3"]
 [ext_resource type="Script" uid="uid://dtyoglw6vgbig" path="res://canvas_layer.gd" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b0phwwvqbaffk" path="res://timer_sprite.tscn" id="4_272bh"]
 [ext_resource type="PackedScene" uid="uid://f87lcy65pih6" path="res://timer.tscn" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://bio3fosx0rdw" path="res://clock.gd" id="6_7mycd"]
 
@@ -30,8 +31,8 @@ size = Vector3(1, 2, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lquwl"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_1bvp3"]
-viewport_path = NodePath("Enemy/Timer/SubViewport")
+[sub_resource type="ViewportTexture" id="ViewportTexture_272bh"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="BoxMesh" id="BoxMesh_lquwl"]
 
@@ -78,25 +79,9 @@ skeleton = NodePath("../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy"]
 shape = SubResource("BoxShape3D_lquwl")
 
-[node name="Timer" type="Sprite3D" parent="Enemy"]
+[node name="TimerSprite" parent="Enemy" instance=ExtResource("4_272bh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-billboard = 1
-texture = SubResource("ViewportTexture_1bvp3")
-
-[node name="SubViewport" type="SubViewport" parent="Enemy/Timer"]
-size = Vector2i(90, 90)
-
-[node name="Timer" type="Control" parent="Enemy/Timer/SubViewport"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Timer" parent="Enemy/Timer/SubViewport/Timer" instance=ExtResource("5_lquwl")]
-layout_mode = 1
-timeLeft = 30.0
+texture = SubResource("ViewportTexture_272bh")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 script = ExtResource("3_h2yge")
