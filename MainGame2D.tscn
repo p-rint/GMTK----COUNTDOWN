@@ -1,0 +1,285 @@
+[gd_scene load_steps=17 format=3 uid="uid://bhdr8d8i0pwo4"]
+
+[ext_resource type="Script" uid="uid://to4xr62akcxa" path="res://circle_test v3.gd" id="1_rwc3y"]
+[ext_resource type="Texture2D" uid="uid://c3mw0s6227j7p" path="res://Circles/Circle2.png" id="2_dx2me"]
+[ext_resource type="Shader" uid="uid://b85tabbidiw5o" path="res://background.gdshader" id="2_gb5sl"]
+[ext_resource type="Texture2D" uid="uid://f3034idasqa3" path="res://Circles/Circle (Red)2.png" id="3_gb5sl"]
+
+[sub_resource type="Gradient" id="Gradient_gb5sl"]
+offsets = PackedFloat32Array(0, 0.118644066, 0.30932203, 0.6101695, 0.61864406, 0.63135594)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 0.05619982, 0.05619982, 0.05619982, 1, 0.05490196, 0.05490196, 0.05490196, 1, 1, 1, 1, 1, 0.6901961, 0, 0, 1)
+metadata/_snap_count = 2
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y66vh"]
+gradient = SubResource("Gradient_gb5sl")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gb5sl"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_y66vh"]
+noise = SubResource("FastNoiseLite_gb5sl")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_y66vh"]
+noise_type = 2
+fractal_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_y4kew"]
+noise = SubResource("FastNoiseLite_y66vh")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_y4kew"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_y0c15"]
+noise = SubResource("FastNoiseLite_y4kew")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y66vh"]
+shader = ExtResource("2_gb5sl")
+shader_parameter/noise1 = SubResource("NoiseTexture2D_y66vh")
+shader_parameter/noise2 = SubResource("NoiseTexture2D_y4kew")
+shader_parameter/noise3 = SubResource("NoiseTexture2D_y0c15")
+shader_parameter/brightness = 0.0
+shader_parameter/brightness2 = 0.40000000596046
+shader_parameter/color = SubResource("GradientTexture1D_y66vh")
+
+[sub_resource type="Animation" id="Animation_gb5sl"]
+resource_name = "Cycle_Complete"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterContainer:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-136.99998, -67.99999), Vector2(-128.83, -68), Vector2(-149.3, -68), Vector2(-133, -68), Vector2(-140, -68)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:material:shader_parameter/brightness2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.39999998),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.40000000596046, 1.0, 0.40000000596046]
+}
+
+[sub_resource type="Animation" id="Animation_y66vh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-136.99998, -67.99999)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Background:material:shader_parameter/brightness2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.40000000596046]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y4kew"]
+_data = {
+&"Cycle_Complete": SubResource("Animation_gb5sl"),
+&"RESET": SubResource("Animation_y66vh")
+}
+
+[node name="Circle test" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rwc3y")
+
+[node name="Background" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_y66vh")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Mid" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 554.0
+offset_top = 302.0
+offset_right = 554.0
+offset_bottom = 302.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Direction" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 750.0
+offset_top = 180.0
+offset_right = 750.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.53900033, 0.53900033, 0.53900033, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -136.99998
+offset_top = -67.99999
+offset_right = -137.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.25, 1.25)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CenterContainer"]
+layout_mode = 2
+step = 0.01
+fill_mode = 4
+texture_under = ExtResource("2_dx2me")
+texture_progress = ExtResource("3_gb5sl")
+
+[node name="Timer" type="Label" parent="CenterContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 90
+text = "11"
+
+[node name="progress" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.0
+offset_top = 151.0
+offset_right = 59.0
+offset_bottom = 196.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 32
+text = "0  /  100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cycles" type="Label" parent="."]
+layout_mode = 0
+offset_left = -1.5258789e-05
+offset_top = 1.9999924
+offset_right = 230.99998
+offset_bottom = 78.99999
+theme_override_font_sizes/font_size = 56
+text = "Cycles: 0"
+
+[node name="Loss Screen" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Loss Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -85.0
+offset_right = 60.0
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="You Loose" type="Label" parent="Loss Screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = -11.5
+offset_right = 42.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 66
+text = "You Loose!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cycles" type="Label" parent="Loss Screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -257.0
+offset_top = 26.0
+offset_right = 255.0
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+text = "0 cycles? I think you can do much better, man!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Restart" type="Button" parent="Loss Screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -217.5
+offset_top = 190.0
+offset_right = 217.5
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 56
+text = "Press to Restart"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_y4kew")
+}
+
+[connection signal="pressed" from="Loss Screen/Restart" to="." method="_on_restart_pressed"]
