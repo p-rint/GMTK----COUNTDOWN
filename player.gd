@@ -92,7 +92,7 @@ func runInputs() -> void:
 	
 
 var turnAmount = 0.0
-var lastTangent := 0.0
+var lastDir := Vector2.INF
 
 var cam_DefaultPos = Vector3(0, 2, 5)
 var cam_EnemyTurningPos = Vector3(1, 1.5, 4)
@@ -104,7 +104,7 @@ func startTurningEnemyClock():
 	camPiv.startPos = cam_EnemyTurningPos
 	
 	turnAmount = 0.0
-	lastTangent = 0.0
+	lastDir = Vector2.INF #Just to make it obvious that it hasn't been set yet
 	turningEnemy = true
 	$"../Mid".visible = true
 
@@ -120,21 +120,19 @@ func turnEnemyClock():
 	if targetEnemy:
 		var center = cam.unproject_position(targetEnemy.position)
 		var pos = get_viewport().get_mouse_position() - center
-		var mouseDist = pos.distance_to(Vector2.ZERO)
+		var dir = pos.normalized()
 		
-		var tangent = atan2(pos.y,pos.x)
-		var delta = wrapf(tangent - lastTangent, -PI, PI)
+		if (lastDir == Vector2.INF): lastDir = dir
+		var delta = lastDir.angle_to(dir)
 		turnAmount += delta
+		
+		lastDir = dir
 		
 		if delta != 0:
 			print()
 			print(delta)
 			targetEnemy.subtractTime(delta)
-			
 			print(turnAmount)
-		#midRect.position = center ##YOU CAN PUT A GUI THAT HIGHLIGHTS ENEMY
-		
-		lastTangent = tangent
 	else:
 		stopTurningEnemyClock()
 
@@ -146,7 +144,7 @@ func startTurningClock():
 	#camPiv.startPos = cam_EnemyTurningPos
 	
 	turnAmount = 0.0
-	lastTangent = 0.0
+	lastDir = Vector2.INF #Just to make it obvious that it hasn't been set yet
 	turningClock = true
 	$"../Mid".visible = true
 
@@ -157,9 +155,6 @@ func stopTurningClock():
 	$"../Mid".visible = false
 
 func turnClock():
-	#var center = get_viewport().get_visible_rect().size/2.0
-	#var pos = get_viewport().get_mouse_position() - center
-	#var mouseDist = pos.distance_to(Vector2.ZERO)
 	
 	if targetClock == null:#Make sure no error
 		stopTurningClock()
@@ -168,12 +163,14 @@ func turnClock():
 	if targetClock.active: #If it's still active
 		var center = cam.unproject_position(targetClock.position)
 		var pos = get_viewport().get_mouse_position() - center
-		var mouseDist = pos.distance_to(Vector2.ZERO)
+		var dir = pos.normalized()
 		
-		var tangent = atan2(pos.y,pos.x)
-		var delta = wrapf(tangent - lastTangent, -PI, PI)
+		
+		if (lastDir == Vector2.INF): lastDir = dir
+		var delta = lastDir.angle_to(dir)
 		turnAmount += delta
 		
+		lastDir = dir
 		if delta != 0:
 			print()
 			print(delta)
@@ -181,8 +178,6 @@ func turnClock():
 			
 			print(targetClock.percent)
 		#midRect.position = center ##YOU CAN PUT A GUI THAT HIGHLIGHTS ENEMY
-		
-		lastTangent = tangent
 	else:
 		stopTurningClock()
 
@@ -201,8 +196,9 @@ func selectClock() -> MeshInstance3D:
 				if dot > choiceDot:
 					choice = clock
 					choiceDot = dot
-	if clocks.get_children().size() > 0:
+	if clocks.get_children().size() > 0 and choice:
 		targetClock = choice
+		print(targetClock.name)
 		startTurningClock()
 		return choice
 	else:

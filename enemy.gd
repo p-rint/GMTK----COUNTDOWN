@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 var direction : Vector3
-var SPEED = 2.0
+var SPEED = 0.0
 const JUMP_VELOCITY = 5
 
 @onready var model = $Character

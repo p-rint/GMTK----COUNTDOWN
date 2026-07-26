@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bhafaj08h5dtd"]
 
-[ext_resource type="Script" uid="uid://c2su8ox75pgbs" path="res://circle_test v2.gd" id="1_ty0bc"]
+[ext_resource type="Script" uid="uid://to4xr62akcxa" path="res://circle_test v3.gd" id="1_ty0bc"]
 
 [node name="Circle test" type="Control"]
 layout_mode = 3
